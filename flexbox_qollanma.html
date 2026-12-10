@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="CSS Flexbox bo‘yicha o‘zbek tilidagi interaktiv darslik, 50 ta diagramma, kod va mashqlar.">
+  <title>Flexbox — To‘liq interaktiv qo‘llanma</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2d;
+      --panel2: #17233a;
+      --text: #e8eefb;
+      --muted: #a8b5cc;
+      --line: #2a3854;
+      --green: #53e0a1;
+      --blue: #6bb8ff;
+      --yellow: #ffd166;
+      --pink: #ff83b5;
+      --shadow: 0 18px 50px #0005
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 80% 0, #17304b 0, transparent 40%), var(--bg);
+      color: var(--text);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      max-width: 1600px;
+      margin: auto
+    }
+
+    .side {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 26px 18px;
+      border-right: 1px solid var(--line);
+      background: #0b1020dd;
+      backdrop-filter: blur(14px)
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: .4px
+    }
+
+    .brand span {
+      color: var(--green)
+    }
+
+    .side p {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .nav a {
+      display: block;
+      padding: 8px 11px;
+      margin: 3px 0;
+      border-radius: 9px;
+      color: #bdc9df;
+      font-size: 13px
+    }
+
+    .nav a:hover {
+      background: var(--panel2);
+      color: white;
+      text-decoration: none
+    }
+
+    .main {
+      padding: 42px clamp(20px, 5vw, 76px) 80px;
+      min-width: 0
+    }
+
+    .hero {
+      padding: 42px;
+      border: 1px solid #31516a;
+      border-radius: 26px;
+      background: linear-gradient(130deg, #122c3b, #17213a 55%, #252044);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: 1.05;
+      margin: 14px 0
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: #c5d3e8;
+      font-size: 18px
+    }
+
+    .chips {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 24px
+    }
+
+    .chip {
+      border: 1px solid #48627c;
+      background: #10283a;
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      color: #d6e9f7
+    }
+
+    .hero-art {
+      position: absolute;
+      right: 25px;
+      bottom: 5px;
+      width: 260px;
+      opacity: .22
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0 42px
+    }
+
+    .stat,
+    .card,
+    .lesson,
+    .diagram-card,
+    .playbox,
+    .callout {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 20px
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: var(--green)
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    section {
+      scroll-margin-top: 22px;
+      margin: 48px 0
+    }
+
+    h2 {
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 0 0 15px
+    }
+
+    h3 {
+      font-size: 21px;
+      margin: 0 0 8px
+    }
+
+    h4 {
+      margin: 14px 0 6px;
+      color: #d9e7f8
+    }
+
+    .lead {
+      color: #c0cce0;
+      font-size: 17px;
+      max-width: 900px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .lesson {
+      margin: 16px 0
+    }
+
+    .lesson p,
+    .card p {
+      color: #bfcbde;
+      margin: 8px 0
+    }
+
+    .code {
+      position: relative;
+      background: #080e1b;
+      border: 1px solid #293954;
+      border-radius: 12px;
+      padding: 16px;
+      overflow: auto;
+      margin: 12px 0;
+      color: #cce6ff;
+      font: 13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre
+    }
+
+    .copy {
+      position: absolute;
+      right: 9px;
+      top: 8px;
+      background: #21334b;
+      color: #dceaff;
+      border: 1px solid #425875;
+      border-radius: 7px;
+      padding: 5px 9px;
+      cursor: pointer
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .diagram-card {
+      padding: 14px;
+      min-width: 0
+    }
+
+    .diagram-card h3 {
+      font-size: 16px
+    }
+
+    .diagram-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 0
+    }
+
+    .diagram {
+      width: 100%;
+      height: 142px;
+      display: block;
+      background: #0b1425;
+      border: 1px dashed #3b5271;
+      border-radius: 11px;
+      margin-top: 10px
+    }
+
+    .tag {
+      font: 11px ui-monospace, monospace;
+      color: var(--green)
+    }
+
+    .callout {
+      border-left: 4px solid var(--yellow);
+      background: #211f1a
+    }
+
+    .callout strong {
+      color: var(--yellow)
+    }
+
+    .good {
+      border-left-color: var(--green)
+    }
+
+    .tablewrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 13px
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 600px;
+      background: var(--panel)
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    th {
+      color: var(--green);
+      background: #17243a
+    }
+
+    td {
+      color: #c6d2e4
+    }
+
+    tr:last-child td {
+      border: 0
+    }
+
+    .playbox {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(270px, .85fr);
+      gap: 18px
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .field label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      background: #0b1425;
+      color: white;
+      border: 1px solid #405574;
+      border-radius: 8px;
+      padding: 9px
+    }
+
+    .preview {
+      border: 1px dashed #66809e;
+      border-radius: 12px;
+      min-height: 270px;
+      padding: 12px;
+      background: #0b1425;
+      display: flex;
+      gap: 10px;
+      align-content: flex-start;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      overflow: auto
+    }
+
+    .preview .item {
+      background: linear-gradient(140deg, #1e966e, #286ca5);
+      color: white;
+      border: 1px solid #78e8bd;
+      border-radius: 9px;
+      min-width: 55px;
+      min-height: 55px;
+      display: grid;
+      place-items: center;
+      font-weight: 800
+    }
+
+    .codeout {
+      font: 12px/1.6 ui-monospace, monospace;
+      background: #080e1b;
+      border-radius: 10px;
+      padding: 12px;
+      color: #bce1ff;
+      white-space: pre-wrap;
+      margin-top: 12px
+    }
+
+    .quiz-q {
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 10px 0
+    }
+
+    .quiz-q label {
+      display: block;
+      color: #c5d2e5;
+      margin: 6px 0
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 15px;
+      background: var(--green);
+      color: #07150f;
+      font-weight: 800;
+      cursor: pointer
+    }
+
+    .btn.secondary {
+      background: #263b56;
+      color: white
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .search {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: #111b2d;
+      color: white;
+      border-radius: 9px;
+      margin: 14px 0
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    @media(max-width:900px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .side {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .nav {
+        display: flex;
+        overflow: auto;
+        gap: 4px
+      }
+
+      .nav a {
+        white-space: nowrap
+      }
+
+      .main {
+        padding: 24px 16px 60px
+      }
+
+      .hero {
+        padding: 28px
+      }
+
+      .hero-art {
+        display: none
+      }
+    }
+
+    @media(max-width:650px) {
+
+      .grid2,
+      .grid3,
+      .diagram-grid,
+      .playbox {
+        grid-template-columns: 1fr
+      }
+
+      .stats {
+        grid-template-columns: 1fr
+      }
+
+      .controls {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .hero p {
+        font-size: 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="side">
+      <div class="brand">FLEX<span>BOX</span> LAB</div>
+      <p>O‘zbek tilidagi interaktiv darslik</p><input class="search" id="navSearch" placeholder="Bo‘limni qidirish…">
+      <nav class="nav" id="nav"><a href="#intro">01 · Kirish</a><a href="#concepts">02 · Asosiy tushunchalar</a><a
+          href="#axes">03 · O‘qlar</a><a href="#container">04 · Container xususiyatlari</a><a href="#items">05 · Item
+          xususiyatlari</a><a href="#playground">06 · Interaktiv laboratoriya</a><a href="#patterns">07 · Amaliy
+          patternlar</a><a href="#mistakes">08 · Xatolar</a><a href="#reference">09 · Tezkor jadval</a><a
+          href="#practice">10 · Mashqlar</a><a href="#quiz">11 · Test</a><a href="#sources">12 · Manbalar</a></nav>
+      <p>50 ta vizual diagramma · kod misollari · interaktiv sinov</p>
+    </aside>
+    <main class="main">
+      <header class="hero">
+        <div class="eyebrow">Frontend · CSS Layout · Beginner → Advanced</div>
+        <h1>CSS Flexbox<br><span style="color:var(--green)">to‘liq qo‘llanma</span></h1>
+        <p>Flexbox’ni noldan o‘rganing: ota va bola elementlar, asosiy o‘qlar, barcha muhim CSS xususiyatlari, 50 ta
+          chizma, tayyor kodlar va interaktiv tajribalar.</p>
+        <div class="chips"><span class="chip">50 ta diagramma</span><span class="chip">O‘zbek tilida</span><span
+            class="chip">Kod bilan</span><span class="chip">Amaliy mashqlar</span></div><svg class="hero-art"
+          viewBox="0 0 260 160" aria-hidden="true">
+          <rect x="5" y="15" width="250" height="130" rx="12" fill="none" stroke="#72efbd" stroke-width="3" />
+          <rect x="20" y="35" width="55" height="85" rx="8" fill="#53e0a1" />
+          <rect x="102" y="35" width="55" height="85" rx="8" fill="#6bb8ff" />
+          <rect x="184" y="35" width="55" height="85" rx="8" fill="#ff83b5" />
+        </svg>
+      </header>
+      <div class="stats">
+        <div class="stat"><strong>50</strong><span>vizual diagramma</span></div>
+        <div class="stat"><strong>15+</strong><span>asosiy Flexbox xususiyati</span></div>
+        <div class="stat"><strong>1</strong><span>interaktiv playground</span></div>
+      </div>
+      <section id="intro">
+        <div class="eyebrow">01 · Kirish</div>
+        <h2>Flexbox nima?</h2>
+        <p class="lead"><b>Flexbox</b> (Flexible Box Layout) — CSS layout modeli bo‘lib, elementlarni bir o‘lchamli
+          yo‘nalishda: qator yoki ustun bo‘ylab joylashtirish, tekislash, bo‘sh joyni taqsimlash, o‘sish va qisqarishni
+          boshqarish imkonini beradi.</p>
+        <div class="grid2">
+          <article class="card">
+            <h3>Nima uchun kerak?</h3>
+            <p>Navbar, tugmalar guruhi, card qatorlari, profil bloklari, markazga joylashtirish va responsive
+              komponentlar yaratishda juda qulay.</p>
+          </article>
+          <article class="card">
+            <h3>Bir o‘lchamli degani nima?</h3>
+            <p>Flexbox bir vaqtning o‘zida bitta asosiy yo‘nalishni boshqaradi: row yoki column. Ikki o‘lchamli murakkab
+              sahifa panjarasi uchun CSS Grid ko‘proq mos keladi.</p>
+          </article>
+        </div>
+        <div class="callout good"><strong>Esda tuting:</strong> Flexbox ota elementga <code>display: flex</code>
+          berilganda ishga tushadi. Ota elementning faqat bevosita bolalari flex item bo‘ladi.</div>
+        <div class="code"><button class="copy">Nusxa olish</button>&lt;div class="container"&gt;
+          &lt;div class="item"&gt;1&lt;/div&gt;
+          &lt;div class="item"&gt;2&lt;/div&gt;
+          &lt;div class="item"&gt;3&lt;/div&gt;
+          &lt;/div&gt;
+
+          .container {
+          display: flex;
+          }</div>
+      </section>
+      <section id="concepts">
+        <div class="eyebrow">02 · Terminlar</div>
+        <h2>Flexbox’ning asosiy tushunchalari</h2>
+        <div class="grid2">
+          <article class="lesson">
+            <h3>Flex container — ota element</h3>
+            <p><code>display: flex</code> yoki <code>display: inline-flex</code> berilgan element. U ichidagi bevosita
+              bolalarning joylashuvini boshqaradi.</p>
+          </article>
+          <article class="lesson">
+            <h3>Flex items — bola elementlar</h3>
+            <p>Flex container ichidagi to‘g‘ridan-to‘g‘ri child elementlar. Ularning tartibi, o‘lchami va tekislanishini
+              alohida sozlash mumkin.</p>
+          </article>
+          <article class="lesson">
+            <h3>Flex line — flex qatori</h3>
+            <p>Itemlar joylashadigan chiziq. <code>flex-wrap: wrap</code> yoqilsa bir nechta flex line hosil bo‘lishi
+              mumkin.</p>
+          </article>
+          <article class="lesson">
+            <h3>Free space — bo‘sh joy</h3>
+            <p>Container o‘lchamidan itemlar egallagan joy ayirilgandan keyin qoladigan maydon. Grow va justify-content
+              shu maydonga ta’sir qiladi.</p>
+          </article>
+        </div>
+        <div class="diagram-grid" id="conceptDiagrams"></div>
+      </section>
+      <section id="all-diagrams">
+        <div class="eyebrow">50 ta vizual misol</div>
+        <h2>Flexbox diagrammalari — to‘liq galereya</h2>
+        <p class="lead">Quyidagi 50 ta chizma har bir xususiyat va amaliy holatni ko‘rgazmali tarzda tushuntiradi.</p>
+        <div class="diagram-grid" id="allDiagrams"></div>
+      </section>
+      <section id="axes">
+        <div class="eyebrow">03 · Yo‘nalishlar</div>
+        <h2>Main Axis va Cross Axis</h2>
+        <p class="lead">Flexbox’da eng muhim qoida: <code>justify-content</code> Main Axis bo‘yicha,
+          <code>align-items</code> esa Cross Axis bo‘yicha ishlaydi. O‘qlar <code>flex-direction</code> ga qarab
+          almashadi.</p>
+        <div class="grid2">
+          <div class="card">
+            <h3>Main Axis</h3>
+            <p>Itemlar oqimining asosiy yo‘nalishi. <code>row</code> da gorizontal, <code>column</code> da vertikal.</p>
+          </div>
+          <div class="card">
+            <h3>Cross Axis</h3>
+            <p>Main Axis ga 90° burchak ostida joylashgan ko‘ndalang yo‘nalish. Row da vertikal, column da gorizontal.
+            </p>
+          </div>
+        </div>
+        <div class="diagram-grid" id="axisDiagrams"></div>
+        <div class="callout"><strong>Ko‘p uchraydigan chalkashlik:</strong> justify-content har doim gorizontal degani
+          emas. Agar <code>flex-direction: column</code> bo‘lsa, Main Axis vertikal bo‘ladi va justify-content ham
+          vertikal yo‘nalishda ishlaydi.</div>
+      </section>
+      <section id="container">
+        <div class="eyebrow">04 · Parent xususiyatlari</div>
+        <h2>Flex Container xususiyatlari</h2>
+        <p class="lead">Quyidagi xususiyatlar odatda ota elementga yoziladi. Har birining qiymatini almashtirib,
+          natijani diagrammalarda kuzating.</p>
+        <div class="lesson">
+          <h3>4.1 · display</h3>
+          <p><code>display: flex</code> elementni block-level flex container qiladi. <code>display: inline-flex</code>
+            esa tashqi hujjat oqimida inline kabi qatnashadi, ichidagi bolalar baribir flex layoutda joylashadi.</p>
+          <div class="code"><button class="copy">Nusxa olish</button>.container { display: flex; }
+            .inline-container { display: inline-flex; }</div>
+        </div>
+        <div class="lesson">
+          <h3>4.2 · flex-direction</h3>
+          <p>Itemlar qaysi yo‘nalishda va qaysi tartibda oqishini belgilaydi. Standart qiymat <code>row</code>.</p>
+          <div class="tablewrap">
+            <table>
+              <tr>
+                <th>Qiymat</th>
+                <th>Ma’nosi</th>
+              </tr>
+              <tr>
+                <td><code>row</code></td>
+                <td>Asosiy o‘q bo‘ylab qator.</td>
+              </tr>
+              <tr>
+                <td><code>row-reverse</code></td>
+                <td>Qatorning teskari yo‘nalishi.</td>
+              </tr>
+              <tr>
+                <td><code>column</code></td>
+                <td>Ustun, yuqoridan pastga.</td>
+              </tr>
+              <tr>
+                <td><code>column-reverse</code></td>
+                <td>Teskari ustun yo‘nalishi.</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="lesson">
+          <h3>4.3 · justify-content</h3>
+          <p>Main Axis bo‘ylab itemlar guruhini joylashtiradi. Faqat itemlarning o‘z o‘lchamidan keyin qolgan bo‘sh joy
+            bo‘lsa, taqsimlash yaqqol ko‘rinadi.</p>
+          <p><code>flex-start</code>, <code>flex-end</code>, <code>center</code>, <code>space-between</code>,
+            <code>space-around</code>, <code>space-evenly</code> qiymatlarini o‘rganing.</p>
+        </div>
+        <div class="lesson">
+          <h3>4.4 · align-items</h3>
+          <p>Har bir flex line ichidagi itemlarni Cross Axis bo‘yicha tekislaydi. <code>stretch</code> standart qiymat;
+            <code>center</code> markazga, <code>flex-start</code> boshiga, <code>flex-end</code> oxiriga,
+            <code>baseline</code> matn baseline chizig‘iga tekislaydi.</p>
+        </div>
+        <div class="lesson">
+          <h3>4.5 · flex-wrap</h3>
+          <p>Itemlar bitta qatorda qoladimi yoki sig‘masa yangi qatorga o‘tadimi — shuni belgilaydi. Standart
+            <code>nowrap</code>; <code>wrap</code> yangi qatorga o‘tkazadi; <code>wrap-reverse</code> qatorlar
+            yo‘nalishini teskari qiladi.</p>
+        </div>
+        <div class="lesson">
+          <h3>4.6 · align-content</h3>
+          <p>Bir nechta flex line mavjud bo‘lganda, line’larning Cross Axis bo‘yicha joylashuvini boshqaradi. Bir
+            qatorli flex container’da odatda ko‘rinadigan ta’siri bo‘lmaydi. <code>flex-wrap: wrap</code> va
+            container’ning aniq balandligi/kengligi bilan sinab ko‘ring.</p>
+        </div>
+        <div class="lesson">
+          <h3>4.7 · gap, row-gap, column-gap</h3>
+          <p>Itemlar yoki flex line’lar orasidagi masofani belgilaydi. <code>gap: 12px 20px</code> yozuvida birinchi
+            qiymat row-gap, ikkinchisi column-gap.</p>
+          <div class="code"><button class="copy">Nusxa olish</button>.container {
+            display: flex;
+            flex-wrap: wrap;
+            row-gap: 24px;
+            column-gap: 16px;
+            /* qisqa yozuv: gap: 24px 16px; */
+            }</div>
+        </div>
+        <div class="diagram-grid" id="containerDiagrams"></div>
+      </section>
+      <section id="items">
+        <div class="eyebrow">05 · Child xususiyatlari</div>
+        <h2>Flex Items xususiyatlari</h2>
+        <p class="lead">Bu xususiyatlar ota elementga emas, alohida bola elementga yoziladi.</p>
+        <div class="lesson">
+          <h3>5.1 · order</h3>
+          <p>Itemlarning vizual tartibini o‘zgartiradi. Qiymati kichik item oldin ko‘rinadi. Standart qiymat
+            <code>0</code>. Muhim: order HTML manba tartibini, screen reader o‘qish tartibini yoki klaviatura tab
+            tartibini o‘zgartirmaydi. Shuning uchun mazmuniy tartibni HTML’da to‘g‘ri yozing.</p>
+          <div class="code"><button class="copy">Nusxa olish</button>.item-a { order: 2; }
+            .item-b { order: 1; }
+            .item-c { order: 3; }</div>
+        </div>
+        <div class="lesson">
+          <h3>5.2 · flex-grow</h3>
+          <p>Container’da musbat bo‘sh joy qolsa, itemlar shu joyni qaysi nisbatda egallashini belgilaydi.
+            <code>0</code> — qo‘shimcha joy olmaydi; <code>1</code> va <code>2</code> — bo‘sh joyni 1:2 ulushda oladi.
+            Bu oddiy width foizi emas, flex algoritmi bo‘yicha hisoblanadi.</p>
+          <div class="code"><button class="copy">Nusxa olish</button>.one { flex-grow: 1; }
+            .two { flex-grow: 2; }
+            .three { flex-grow: 1; }</div>
+        </div>
+        <div class="lesson">
+          <h3>5.3 · flex-shrink</h3>
+          <p>Itemlarning boshlang‘ich o‘lchamlari container’ga sig‘masa, qanchalik qisqarishini boshqaradi. Standart
+            <code>1</code>. <code>0</code> itemni flex shrink hisobida qisqartirmaydi; natijada overflow yuz berishi
+            mumkin. Qisqarish hisobida boshlang‘ich o‘lchamlar ham hisobga olinadi.</p>
+        </div>
+        <div class="lesson">
+          <h3>5.4 · flex-basis</h3>
+          <p>Itemning Main Axis bo‘yicha boshlang‘ich o‘lchami. Row’da odatda width’ga, column’da height’ga o‘xshash rol
+            bajaradi. <code>auto</code> bo‘lsa width/height yoki kontent o‘lchami e’tiborga olinadi.</p>
+        </div>
+        <div class="lesson">
+          <h3>5.5 · flex shorthand</h3>
+          <p><code>flex-grow</code>, <code>flex-shrink</code> va <code>flex-basis</code> ni bir joyda yozadi. Masalan
+            <code>flex: 1 1 180px</code>. Amaliyotda <code>flex: 1</code> keng tarqalgan; u itemlar orasida bo‘sh joyni
+            teng taqsimlashga yordam beradi.</p>
+          <div class="code"><button class="copy">Nusxa olish</button>.card { flex: 1 1 220px; }
+            /* grow: 1, shrink: 1, basis: 220px */</div>
+        </div>
+        <div class="lesson">
+          <h3>5.6 · align-self</h3>
+          <p>Bitta itemning Cross Axis bo‘yicha tekislanishini ota elementdagi <code>align-items</code> dan mustaqil
+            o‘zgartiradi. Qiymatlari: <code>auto</code>, <code>flex-start</code>, <code>flex-end</code>,
+            <code>center</code>, <code>baseline</code>, <code>stretch</code>.</p>
+        </div>
+        <div class="diagram-grid" id="itemDiagrams"></div>
+      </section>
+      <section id="playground">
+        <div class="eyebrow">06 · Sinab ko‘ring</div>
+        <h2>Interaktiv Flexbox laboratoriyasi</h2>
+        <p class="lead">Qiymatlarni o‘zgartiring. O‘ng tomondagi ko‘rinish va CSS kodi darhol yangilanadi.</p>
+        <div class="playbox">
+          <div>
+            <div class="controls">
+              <div class="field"><label for="direction">flex-direction</label><select id="direction">
+                  <option>row</option>
+                  <option>row-reverse</option>
+                  <option>column</option>
+                  <option>column-reverse</option>
+                </select></div>
+              <div class="field"><label for="justify">justify-content</label><select id="justify">
+                  <option>flex-start</option>
+                  <option>flex-end</option>
+                  <option>center</option>
+                  <option>space-between</option>
+                  <option>space-around</option>
+                  <option>space-evenly</option>
+                </select></div>
+              <div class="field"><label for="align">align-items</label><select id="align">
+                  <option>stretch</option>
+                  <option>flex-start</option>
+                  <option>flex-end</option>
+                  <option selected>center</option>
+                  <option>baseline</option>
+                </select></div>
+              <div class="field"><label for="wrap">flex-wrap</label><select id="wrap">
+                  <option>nowrap</option>
+                  <option>wrap</option>
+                  <option>wrap-reverse</option>
+                </select></div>
+              <div class="field"><label for="gap">gap: <span id="gapVal">10</span>px</label><input id="gap" type="range"
+                  min="0" max="35" value="10"></div>
+              <div class="field"><label for="height">Container balandligi: <span
+                    id="heightVal">240</span>px</label><input id="height" type="range" min="150" max="360" value="240">
+              </div>
+            </div>
+            <p class="small">Maslahat: column tanlang va justify-content / align-items ta’siri qanday almashishini
+              kuzating.</p>
+            <div class="codeout" id="liveCode"></div>
+          </div>
+          <div>
+            <div class="preview" id="preview">
+              <div class="item">1</div>
+              <div class="item">2</div>
+              <div class="item">3</div>
+              <div class="item">4</div>
+            </div>
+            <p class="small">Bu jonli preview. Ekran kengligi kichrayganda wrap natijasini ham sinab ko‘ring.</p>
+          </div>
+        </div>
+      </section>
+      <section id="patterns">
+        <div class="eyebrow">07 · Real loyihalar</div>
+        <h2>Ko‘p ishlatiladigan Flexbox patternlar</h2>
+        <div class="grid2">
+          <article class="lesson">
+            <h3>Navbar</h3>
+            <p>Logo chapda, menyu markazda, tugma o‘ngda. <code>justify-content: space-between</code> va
+              <code>align-items: center</code> yordam beradi.</p>
+            <div class="code"><button class="copy">Nusxa olish</button>.navbar {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 20px;
+              }</div>
+          </article>
+          <article class="lesson">
+            <h3>Card list</h3>
+            <p>Kartochkalar sig‘maganida yangi qatorga o‘tadi. <code>flex: 1 1 220px</code> va <code>gap</code> qulay.
+            </p>
+            <div class="code"><button class="copy">Nusxa olish</button>.cards {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 20px;
+              }
+              .card { flex: 1 1 220px; }</div>
+          </article>
+          <article class="lesson">
+            <h3>Perfect center</h3>
+            <p>Modal yoki loader’ni ota blokning ikki o‘qi bo‘yicha markazlash.</p>
+            <div class="code"><button class="copy">Nusxa olish</button>.parent {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              min-height: 100vh;
+              }</div>
+          </article>
+          <article class="lesson">
+            <h3>Footer’ni pastga surish</h3>
+            <p>Vertikal flex layoutda content o‘sadi, footer pastga tushadi.</p>
+            <div class="code"><button class="copy">Nusxa olish</button>.page {
+              min-height: 100vh;
+              display: flex;
+              flex-direction: column;
+              }
+              main { flex: 1; }</div>
+          </article>
+        </div>
+        <div class="callout good"><strong>Responsive tavsiya:</strong> Mobil ekranda navbar elementlarini
+          <code>flex-direction: column</code> qilish yoki menyuni wrap qilish mumkin. Media query bilan kerakli
+          breakpoint belgilanadi.</div>
+        <div class="code"><button class="copy">Nusxa olish</button>.layout { display: flex; gap: 24px; }
+          @media (max-width: 700px) {
+          .layout { flex-direction: column; }
+          }</div>
+      </section>
+      <section id="mistakes">
+        <div class="eyebrow">08 · Debug</div>
+        <h2>Ko‘p uchraydigan xatolar</h2>
+        <div class="lesson">
+          <h3>1. justify-content’ni child’ga yozish</h3>
+          <p>Bu xususiyat flex container’ga yoziladi. Child’ga yozilsa, uning ichki flex layouti bo‘lmasa ta’sir
+            qilmaydi.</p>
+        </div>
+        <div class="lesson">
+          <h3>2. align-content va align-items’ni adashtirish</h3>
+          <p><code>align-items</code> har bir line ichidagi itemlarni tekislaydi. <code>align-content</code> esa bir
+            nechta flex line’ni bir butun sifatida joylashtiradi.</p>
+        </div>
+        <div class="lesson">
+          <h3>3. flex-wrap ishlamayapti deb o‘ylash</h3>
+          <p>Itemlar kichrayib sig‘ib ketayotgan bo‘lishi mumkin. Wrap natijasini ko‘rish uchun itemlarga aniq
+            basis/width berib, container’ni toraytiring.</p>
+        </div>
+        <div class="lesson">
+          <h3>4. Column’da justify-content gorizontal deb o‘ylash</h3>
+          <p>justify-content Main Axis bo‘ylab ishlaydi. Column’da Main Axis vertikal.</p>
+        </div>
+        <div class="lesson">
+          <h3>5. Item qisqarmayapti</h3>
+          <p>Flex item’ning avtomatik minimum o‘lchami kontent sabab siqilishni cheklashi mumkin. Kerak bo‘lsa
+            <code>min-width: 0</code> yoki tegishli min-size qiymatini tekshiring.</p>
+        </div>
+        <div class="lesson">
+          <h3>6. order bilan accessibility tartibini o‘zgartirish</h3>
+          <p>Vizual tartib va DOM tartibi farq qilishi mumkin. Muhim mazmunni HTML’da mantiqiy tartibda yozing; order’ni
+            faqat vizual ehtiyoj uchun ehtiyotkor ishlating.</p>
+        </div>
+      </section>
+      <section id="reference">
+        <div class="eyebrow">09 · Cheat sheet</div>
+        <h2>Flexbox xususiyatlari — tezkor jadval</h2>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Xususiyat</th>
+                <th>Qayerga yoziladi?</th>
+                <th>Vazifasi</th>
+                <th>Misol</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>display</td>
+                <td>Container</td>
+                <td>Flex layoutni yoqadi</td>
+                <td>flex</td>
+              </tr>
+              <tr>
+                <td>flex-direction</td>
+                <td>Container</td>
+                <td>Asosiy yo‘nalish</td>
+                <td>row / column</td>
+              </tr>
+              <tr>
+                <td>flex-wrap</td>
+                <td>Container</td>
+                <td>Qatorga o‘tish</td>
+                <td>wrap</td>
+              </tr>
+              <tr>
+                <td>flex-flow</td>
+                <td>Container</td>
+                <td>Direction + wrap qisqa yozuvi</td>
+                <td>row wrap</td>
+              </tr>
+              <tr>
+                <td>justify-content</td>
+                <td>Container</td>
+                <td>Main Axis tekislash</td>
+                <td>space-between</td>
+              </tr>
+              <tr>
+                <td>align-items</td>
+                <td>Container</td>
+                <td>Cross Axis item tekislash</td>
+                <td>center</td>
+              </tr>
+              <tr>
+                <td>align-content</td>
+                <td>Container</td>
+                <td>Flex line’larni tekislash</td>
+                <td>space-around</td>
+              </tr>
+              <tr>
+                <td>gap / row-gap / column-gap</td>
+                <td>Container</td>
+                <td>Oraliq masofa</td>
+                <td>16px</td>
+              </tr>
+              <tr>
+                <td>order</td>
+                <td>Item</td>
+                <td>Vizual tartib</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td>flex-grow</td>
+                <td>Item</td>
+                <td>Bo‘sh joydan ulush olish</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>flex-shrink</td>
+                <td>Item</td>
+                <td>Qisqarish ulushi</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>flex-basis</td>
+                <td>Item</td>
+                <td>Main Axis boshlang‘ich o‘lchami</td>
+                <td>200px</td>
+              </tr>
+              <tr>
+                <td>flex</td>
+                <td>Item</td>
+                <td>Grow + shrink + basis</td>
+                <td>1 1 200px</td>
+              </tr>
+              <tr>
+                <td>align-self</td>
+                <td>Item</td>
+                <td>Individual Cross Axis tekislash</td>
+                <td>center</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="practice">
+        <div class="eyebrow">10 · Mustaqil ish</div>
+        <h2>O‘quvchilar uchun amaliy mashqlar</h2>
+        <div class="grid2">
+          <article class="lesson">
+            <h3>1-daraja · Boshlang‘ich</h3>
+            <ol>
+              <li>3 ta div’ni flex yordamida yonma-yon joylashtiring.</li>
+              <li>Ularni markazga tekislang.</li>
+              <li>Yo‘nalishni column qilib ko‘ring.</li>
+              <li>Elementlar orasiga 20px gap bering.</li>
+            </ol>
+          </article>
+          <article class="lesson">
+            <h3>2-daraja · O‘rta</h3>
+            <ol>
+              <li>Navbar yarating: logo, 4 ta link va login.</li>
+              <li>6 ta card yarating va wrap ishlating.</li>
+              <li>Har xil align-self qiymatlarini sinang.</li>
+              <li>Grow qiymatlarini 1, 2, 1 qilib ko‘ring.</li>
+            </ol>
+          </article>
+          <article class="lesson">
+            <h3>3-daraja · Murakkab</h3>
+            <ol>
+              <li>Responsive product card list yarating.</li>
+              <li>Sidebar + content layoutini tuzing.</li>
+              <li>Mobil ekran uchun direction’ni almashtiring.</li>
+              <li>Uzun matn bilan min-width: 0 holatini tekshiring.</li>
+            </ol>
+          </article>
+          <article class="lesson">
+            <h3>Mini loyiha</h3>
+            <p>Portfolio sahifasining header, hero, skills cards va footer qismlarini Flexbox yordamida yarating.
+              Desktop va mobile ko‘rinishlarini tekshiring.</p>
+          </article>
+        </div>
+      </section>
+      <section id="quiz">
+        <div class="eyebrow">11 · Bilimni tekshirish</div>
+        <h2>Flexbox mini-test</h2>
+        <p class="lead">Savollarga javob bering va natijangizni tekshiring.</p>
+        <div id="quizArea"></div><button class="btn" id="checkQuiz">Natijani tekshirish</button> <button
+          class="btn secondary" id="resetQuiz">Qayta boshlash</button>
+        <p id="quizResult" class="lead"></p>
+      </section>
+      <section id="sources">
+        <div class="eyebrow">12 · Qo‘shimcha o‘qish</div>
+        <h2>Rasmiy manbalar</h2>
+        <div class="card">
+          <p>Ushbu qo‘llanma Flexbox’ning asosiy standart xatti-harakatlariga tayangan. Yanada chuqur o‘rganish uchun
+            quyidagi rasmiy hujjatlardan foydalaning:</p>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout" target="_blank"
+                rel="noreferrer">MDN — CSS Flexible Box Layout</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"
+                target="_blank" rel="noreferrer">MDN — Flexbox basic concepts</a></li>
+            <li><a href="https://www.w3.org/TR/css-flexbox-1/" target="_blank" rel="noreferrer">W3C — CSS Flexible Box
+                Layout Module</a></li>
+          </ul>
+        </div>
+      </section>
+      <footer class="footer">FLEXBOX LAB · O‘quv maqsadida tayyorlangan interaktiv qo‘llanma. Kodlarni o‘zgartirib,
+        brauzerda sinab ko‘ring.</footer>
+    </main>
+  </div>
+  <script>
+    const diagrams = [["Flex container", "display: flex", "Ota element Flex Container bo‘ladi; uning bevosita bolalari Flex Item hisoblanadi.", "row"], ["Flex item", "display: flex", "Faqat bevosita child elementlar flex item bo‘ladi. Ichki avlodlar avtomatik flex item bo‘lmaydi.", "row"], ["Main axis", "flex-direction: row", "Asosiy o‘q elementlar oqimining yo‘nalishidir. Row holatida odatda gorizontal.", "row"], ["Cross axis", "flex-direction: row", "Ko‘ndalang o‘q Main Axis ga perpendikulyar bo‘ladi. Row holatida odatda vertikal.", "cross"], ["flex-direction: row", "flex-direction: row", "Elementlar asosiy o‘q bo‘ylab bir qatorda joylashadi. Bu standart yo‘nalish.", "row"], ["flex-direction: row-reverse", "flex-direction: row-reverse", "Elementlar qator bo‘lib qoladi, lekin asosiy o‘qning boshlanish va tugash tomoni almashadi.", "reverse"], ["flex-direction: column", "flex-direction: column", "Elementlar ustun bo‘lib, yuqoridan pastga joylashadi. Main Axis vertikalga aylanadi.", "column"], ["flex-direction: column-reverse", "flex-direction: column-reverse", "Ustun yo‘nalishi teskari bo‘ladi. Elementlarning vizual tartibi almashadi.", "columnrev"], ["justify-content: flex-start", "justify-content: flex-start", "Elementlar Main Axis boshiga yig‘iladi.", "start"], ["justify-content: flex-end", "justify-content: flex-end", "Elementlar Main Axis oxiriga yig‘iladi.", "end"], ["justify-content: center", "justify-content: center", "Elementlar Main Axis bo‘yicha markazga joylashadi.", "center"], ["justify-content: space-between", "justify-content: space-between", "Birinchi va oxirgi element chetlarga boradi; bo‘sh joy elementlar orasida taqsimlanadi.", "between"], ["justify-content: space-around", "justify-content: space-around", "Har bir element atrofida bo‘sh joy bo‘ladi; chetlardagi bo‘sh joy ichki oraliqning yarmiga teng.", "around"], ["justify-content: space-evenly", "justify-content: space-evenly", "Elementlar orasidagi va ikki chetdagi bo‘sh joylar teng bo‘ladi.", "evenly"], ["align-items: stretch", "align-items: stretch", "Cross Axis bo‘yicha itemlar cho‘ziladi, agar ularning o‘lchami auto bo‘lsa.", "stretch"], ["align-items: flex-start", "align-items: flex-start", "Barcha itemlar Cross Axis boshiga tekislanadi.", "crossstart"], ["align-items: flex-end", "align-items: flex-end", "Barcha itemlar Cross Axis oxiriga tekislanadi.", "crossend"], ["align-items: center", "align-items: center", "Barcha itemlar Cross Axis markaziga tekislanadi.", "crosscenter"], ["align-items: baseline", "align-items: baseline", "Itemlar ichidagi matnlarning baseline chizig‘i bo‘yicha tekislanadi.", "baseline"], ["flex-wrap: nowrap", "flex-wrap: nowrap", "Itemlar bitta flex line da qoladi; joy yetmasa qisqarishi yoki overflow yuz berishi mumkin.", "nowrap"], ["flex-wrap: wrap", "flex-wrap: wrap", "Joy yetmaganda itemlar keyingi flex line ga o‘tadi.", "wrap"], ["flex-wrap: wrap-reverse", "flex-wrap: wrap-reverse", "Bir nechta flex line teskari Cross Axis yo‘nalishida joylashadi.", "wraprev"], ["align-content: flex-start", "align-content: flex-start", "Bir nechta flex line Cross Axis boshiga yig‘iladi.", "contentstart"], ["align-content: flex-end", "align-content: flex-end", "Bir nechta flex line Cross Axis oxiriga yig‘iladi.", "contentend"], ["align-content: center", "align-content: center", "Bir nechta flex line Cross Axis markaziga yig‘iladi.", "contentcenter"], ["align-content: space-between", "align-content: space-between", "Birinchi va oxirgi line chetlarga, qolganlari oraliqda teng taqsimlanadi.", "contentbetween"], ["align-content: space-around", "align-content: space-around", "Har bir flex line atrofida bo‘sh joy taqsimlanadi.", "contentaround"], ["align-content: space-evenly", "align-content: space-evenly", "Line lar orasidagi va chetdagi bo‘sh joylar teng bo‘ladi.", "contentevenly"], ["align-content: stretch", "align-content: stretch", "Bo‘sh Cross Axis maydoni flex line lar orasida taqsimlanib, line lar cho‘ziladi.", "contentstretch"], ["gap", "gap: 16px", "Itemlar va flex line lar orasida masofa hosil qiladi; margin bilan bo‘sh joy berish shart emas.", "gap"], ["row-gap", "row-gap: 24px", "Wrap ishlatilganda flex line lar orasidagi masofani belgilaydi.", "rowgap"], ["column-gap", "column-gap: 12px", "Bir qatordagi itemlar orasidagi ustun oralig‘ini belgilaydi.", "colgap"], ["order", "order: 2", "Itemlarning vizual tartibini o‘zgartiradi. HTML va klaviatura o‘qish tartibini o‘zgartirmaydi.", "order"], ["flex-grow", "flex-grow: 1", "Musbat bo‘sh joyni itemlar orasida ko‘rsatilgan ulushga ko‘ra taqsimlaydi.", "grow"], ["flex-shrink", "flex-shrink: 0", "Joy yetmaganda itemning qisqarish ulushini boshqaradi. 0 — qisqarmaslik.", "shrink"], ["flex-basis", "flex-basis: 140px", "Itemning Main Axis bo‘yicha boshlang‘ich o‘lchamini belgilaydi.", "basis"], ["flex shorthand", "flex: 1 1 180px", "flex-grow, flex-shrink va flex-basis qiymatlarini qisqa yozadi.", "flex"], ["align-self: flex-start", "align-self: flex-start", "Bitta itemning Cross Axis bo‘yicha joylashuvini boshqalardan mustaqil belgilaydi.", "selfstart"], ["align-self: center", "align-self: center", "Tanlangan itemni Cross Axis markaziga olib keladi.", "selfcenter"], ["align-self: flex-end", "align-self: flex-end", "Tanlangan itemni Cross Axis oxiriga olib boradi.", "selfend"], ["align-self: stretch", "align-self: stretch", "Tanlangan itemni Cross Axis bo‘yicha cho‘zadi (o‘lchami auto bo‘lsa).", "selfstretch"], ["auto margin", "margin-left: auto", "Asosiy o‘qdagi bo‘sh joyni avtomatik margin o‘ziga olishi mumkin; navbar elementini chetga surishda qulay.", "automargin"], ["Nested flex", "display: flex", "Flex container ichidagi element yana flex container bo‘lishi mumkin. Har bir daraja alohida boshqariladi.", "nested"], ["Inline flex", "display: inline-flex", "Container tashqi oqimda inline kabi qatnashadi, ichidagi bolalar esa flex layoutda joylashadi.", "inline"], ["Flex + wrap cards", "flex-wrap: wrap", "Kartochkalar ekranga qarab yangi qatorlarga o‘tadi; responsive card list uchun qulay.", "cards"], ["Navbar pattern", "justify-content: space-between", "Logo, navigatsiya va action tugmasini bitta qatorda joylashtirishning odatiy usuli.", "navbar"], ["Perfect center", "justify-content + align-items", "Main va Cross Axis markazlarini birgalikda boshqarib, elementni ikki yo‘nalishda markazlash.", "perfect"], ["Responsive direction", "@media + flex-direction", "Katta ekranda row, kichik ekranda column ishlatib layoutni moslashtirish mumkin.", "responsive"], ["Flex sizing", "flex: 1", "Bir xil flex: 1 berilgan itemlar bo‘sh joyni teng ulushlarda egallaydi.", "equal"], ["Overflow va min-width", "min-width: 0", "Flex item ichidagi uzun matn yoki kontent siqilmay qolishi mumkin; min-width: 0 yordam beradi.", "overflow"], ["Source order", "HTML order", "Flex order vizual tartibni o‘zgartiradi, lekin mazmunli HTML va tab tartibini to‘g‘ri saqlash muhim.", "source"]];
+    const palettes = ['#53e0a1', '#6bb8ff', '#ff83b5', '#ffd166'];
+    function svgFor(type, idx) {
+      let boxes = ''; let vertical = ['column', 'columnrev', 'cross', 'crossstart', 'crossend', 'crosscenter', 'selfstart', 'selfcenter', 'selfend']; let isVert = vertical.includes(type); let positions = []; if (type === 'between') positions = [18, 145, 272]; else if (type === 'around') positions = [35, 145, 255]; else if (type === 'evenly') positions = [48, 145, 242]; else if (type === 'end') positions = [185, 220, 255]; else if (type === 'center') positions = [105, 145, 185]; else if (type === 'reverse') positions = [250, 145, 40]; else positions = [25, 105, 185];
+      if (type === 'wrap' || type === 'wraprev' || type === 'cards' || type.startsWith('content')) { for (let i = 0; i < 6; i++) { let x = 22 + (i % 3) * 94, y = type === 'wraprev' ? 94 - Math.floor(i / 3) * 55 : 15 + Math.floor(i / 3) * 55; boxes += rect(x, y, 65, 38, i) } }
+      else if (type === 'nested') { boxes = '<rect x="12" y="18" width="276" height="105" rx="10" fill="#132b3d" stroke="#53e0a1"/><rect x="25" y="37" width="70" height="65" rx="7" fill="#286ca5"/><rect x="108" y="37" width="165" height="65" rx="7" fill="#1d604e"/><rect x="120" y="49" width="42" height="40" rx="5" fill="#53e0a1"/><rect x="170" y="49" width="42" height="40" rx="5" fill="#6bb8ff"/><rect x="220" y="49" width="42" height="40" rx="5" fill="#ff83b5"/>' }
+      else if (type === 'navbar') { boxes = '<rect x="15" y="45" width="58" height="42" rx="7" fill="#53e0a1"/><rect x="100" y="45" width="45" height="42" rx="7" fill="#6bb8ff"/><rect x="153" y="45" width="45" height="42" rx="7" fill="#6bb8ff"/><rect x="206" y="45" width="75" height="42" rx="7" fill="#ff83b5"/>' }
+      else if (type === 'perfect') { boxes = rect(118, 38, 65, 65, 0) }
+      else if (type === 'automargin') { boxes = rect(15, 45, 55, 42, 0) + rect(228, 45, 55, 42, 2) }
+      else if (type === 'grow' || type === 'equal') { boxes = rect(15, 40, 60, 55, 0) + rect(80, 40, type === 'grow' ? 125 : 60, 55, 1) + rect(type === 'grow' ? 210 : 145, 40, 60, 55, 2) }
+      else if (type === 'shrink') { boxes = rect(15, 40, 55, 55, 0) + rect(80, 40, 95, 55, 1) + rect(185, 40, 55, 55, 2) }
+      else if (type === 'basis' || type === 'flex') { boxes = rect(15, 40, 70, 55, 0) + rect(95, 40, 105, 55, 1) + rect(210, 40, 65, 55, 2) }
+      else if (type === 'overflow') { boxes = rect(15, 40, 120, 55, 0) + rect(145, 40, 130, 55, 1) }
+      else if (type === 'source') { boxes = rect(20, 40, 65, 55, 0) + rect(110, 40, 65, 55, 1) + rect(200, 40, 65, 55, 2) }
+      else if (type === 'baseline') { boxes = '<rect x="20" y="30" width="65" height="65" rx="7" fill="#53e0a1"/><rect x="110" y="45" width="65" height="50" rx="7" fill="#6bb8ff"/><rect x="200" y="15" width="65" height="80" rx="7" fill="#ff83b5"/><path d="M10 95H290" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 4"/>' }
+      else if (type === 'responsive') { boxes = rect(18, 24, 75, 34, 0) + rect(101, 24, 75, 34, 1) + rect(184, 24, 75, 34, 2) + rect(18, 70, 75, 34, 3) }
+      else if (type === 'inline') { boxes = rect(20, 45, 60, 45, 0) + rect(88, 45, 60, 45, 1) + rect(156, 45, 60, 45, 2) }
+      else if (type === 'rowgap' || type === 'colgap' || type === 'gap') { boxes = rect(30, 15, 65, 35, 0) + rect(130, 15, 65, 35, 1) + rect(30, 85, 65, 35, 2) + rect(130, 85, 65, 35, 3) }
+      else if (type === 'order') { boxes = rect(20, 40, 65, 55, 1) + rect(110, 40, 65, 55, 2) + rect(200, 40, 65, 55, 0) }
+      else if (type === 'selfstart' || type === 'selfcenter' || type === 'selfend' || type === 'selfstretch') { boxes = rect(25, 20, 65, 35, 0) + rect(120, type === 'selfstart' ? 20 : type === 'selfend' ? 85 : 52, 65, 35, 1) + rect(215, 20, 65, 35, 2) }
+      else if (type === 'contentstretch') { boxes = rect(20, 12, 70, 48, 0) + rect(110, 12, 70, 48, 1) + rect(200, 12, 70, 48, 2) + rect(20, 72, 70, 48, 3) }
+      else if (type === 'cross') { boxes = '<path d="M30 70H270" stroke="#53e0a1" stroke-width="3"/><path d="M150 12V125" stroke="#ffd166" stroke-width="3" stroke-dasharray="5 4"/>' + rect(50, 45, 55, 45, 0) + rect(125, 45, 55, 45, 1) + rect(200, 45, 55, 45, 2) }
+      else if (type === 'crossstart' || type === 'crosscenter' || type === 'crossend' || type === 'stretch') { let y = type === 'crossstart' ? 10 : type === 'crossend' ? 85 : type === 'stretch' ? 10 : 48; let h = type === 'stretch' ? 105 : 45; boxes = rect(30, y, 60, h, 0) + rect(120, y, 60, h, 1) + rect(210, y, 60, h, 2) }
+      else if (type === 'column' || type === 'columnrev') { let ys = type === 'column' ? [8, 50, 92] : [92, 50, 8]; boxes = rect(120, ys[0], 60, 34, 0) + rect(120, ys[1], 60, 34, 1) + rect(120, ys[2], 60, 34, 2) }
+      else if (type === 'start' || type === 'contentstart') { boxes = rect(18, 42, 55, 50, 0) + rect(82, 42, 55, 50, 1) + rect(146, 42, 55, 50, 2) }
+      else if (type === 'crossend') { boxes = rect(20, 82, 55, 38, 0) + rect(110, 82, 55, 38, 1) + rect(200, 82, 55, 38, 2) }
+      else { boxes = rect(25, 42, 60, 50, 0) + rect(120, 42, 60, 50, 1) + rect(215, 42, 60, 50, 2) }
+      let axis = ''; if (['row', 'reverse', 'start', 'end', 'center', 'between', 'around', 'evenly', 'grow', 'equal', 'basis', 'flex', 'order', 'automargin', 'navbar', 'perfect'].includes(type)) axis = '<path d="M18 132H282m-7 -5 7 5 -7 5" stroke="#53e0a1" stroke-width="2" fill="none"/>'; else if (isVert) axis = '<path d="M150 8V132m-5 -7 5 7 5 -7" stroke="#53e0a1" stroke-width="2" fill="none"/>';
+      return `<svg class="diagram" viewBox="0 0 300 145" role="img" aria-label="${diagrams[idx][0]} diagrammasi"><rect x="7" y="7" width="286" height="126" rx="9" fill="#101e31" stroke="#45617f" stroke-dasharray="4 4"/>${axis}${boxes}</svg>`
+    }
+    function rect(x, y, w, h, i) { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${palettes[i % 4]}" opacity=".95"/><text x="${x + w / 2}" y="${y + h / 2 + 4}" fill="#092033" font-size="13" text-anchor="middle" font-weight="800">${i + 1}</text>` }
+    function renderDiagrams(id, filter) { const el = document.getElementById(id); if (!el) return; el.innerHTML = diagrams.map((d, i) => ({ d, i })).filter(x => !filter || filter(x.d)).map(({ d, i }) => `<article class="diagram-card"><div class="tag">DIAGRAMMA ${String(i + 1).padStart(2, '0')} · ${d[1]}</div><h3>${d[0]}</h3>${svgFor(d[3], i)}<p>${d[2]}</p></article>`).join('') }
+    renderDiagrams('allDiagrams'); renderDiagrams('conceptDiagrams', d => ['Flex container', 'Flex item'].includes(d[0])); renderDiagrams('axisDiagrams', d => ['Main axis', 'Cross axis', 'flex-direction: row', 'flex-direction: column'].includes(d[0])); renderDiagrams('containerDiagrams', d => ['flex-direction: row', 'flex-direction: row-reverse', 'flex-direction: column-reverse', 'justify-content: flex-start', 'justify-content: flex-end', 'justify-content: center', 'justify-content: space-between', 'justify-content: space-around', 'justify-content: space-evenly', 'align-items: stretch', 'align-items: flex-start', 'align-items: flex-end', 'align-items: center', 'align-items: baseline', 'flex-wrap: nowrap', 'flex-wrap: wrap', 'flex-wrap: wrap-reverse', 'align-content: flex-start', 'align-content: flex-end', 'align-content: center', 'align-content: space-between', 'align-content: space-around', 'align-content: space-evenly', 'align-content: stretch', 'gap', 'row-gap', 'column-gap', 'Inline flex'].includes(d[0])); renderDiagrams('itemDiagrams', d => ['order', 'flex-grow', 'flex-shrink', 'flex-basis', 'flex shorthand', 'align-self: flex-start', 'align-self: center', 'align-self: flex-end', 'align-self: stretch', 'auto margin', 'Nested flex', 'Flex sizing', 'Overflow va min-width', 'Source order'].includes(d[0]));
+    const $ = id => document.getElementById(id); function update() { let dir = $('direction').value, just = $('justify').value, align = $('align').value, wrap = $('wrap').value, gap = $('gap').value, height = $('height').value; let p = $('preview'); p.style.flexDirection = dir; p.style.justifyContent = just; p.style.alignItems = align; p.style.flexWrap = wrap; p.style.gap = gap + 'px'; p.style.height = height + 'px'; $('gapVal').textContent = gap; $('heightVal').textContent = height; $('liveCode').textContent = `.container {\n  display: flex;\n  flex-direction: ${dir};\n  justify-content: ${just};\n  align-items: ${align};\n  flex-wrap: ${wrap};\n  gap: ${gap}px;\n  height: ${height}px;\n}` }
+    ['direction', 'justify', 'align', 'wrap', 'gap', 'height'].forEach(id => $(id).addEventListener('input', update)); update();
+    document.addEventListener('click', e => { if (e.target.classList.contains('copy')) { let text = e.target.parentElement.innerText.replace('Nusxa olish', '').trim(); navigator.clipboard?.writeText(text).then(() => { e.target.textContent = 'Nusxa olindi'; setTimeout(() => e.target.textContent = 'Nusxa olish', 1200) }).catch(() => e.target.textContent = 'Nusxa olish') } });
+    $('navSearch').addEventListener('input', e => { let q = e.target.value.toLowerCase(); document.querySelectorAll('#nav a').forEach(a => a.style.display = a.textContent.toLowerCase().includes(q) ? 'block' : 'none') });
+    const quiz = [['Flexbox qanday layout modeli?', ['Bir o‘lchamli', 'Faqat grid', 'Faqat position'], 0], ['Flex container qanday yoqiladi?', ['position:flex', 'display:flex', 'flex-direction:flex'], 1], ['Row yo‘nalishida Main Axis qaysi?', ['Vertikal', 'Gorizontal', 'Diagonal'], 1], ['Main Axis bo‘yicha joylashtirish qaysi xususiyat?', ['align-items', 'justify-content', 'align-self'], 1], ['Bitta itemni alohida tekislash?', ['align-self', 'align-content', 'order'], 0], ['Yangi qatorga o‘tish uchun?', ['nowrap', 'wrap', 'stretch'], 1], ['Bo‘sh joydan ulush olish?', ['flex-shrink', 'flex-grow', 'flex-basis'], 1], ['Bir nechta flex line’ni tekislash?', ['align-content', 'align-items', 'gap'], 0], ['Itemlar orasidagi masofa?', ['order', 'gap', 'basis'], 1], ['order nimani o‘zgartiradi?', ['DOM tartibini', 'Vizual tartibni', 'Tab tartibini'], 1]];
+    function buildQuiz() { $('quizArea').innerHTML = quiz.map((q, i) => `<div class="quiz-q"><b>${i + 1}. ${q[0]}</b>${q[1].map((a, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('') }; buildQuiz(); $('checkQuiz').onclick = () => { let score = 0, answered = 0; quiz.forEach((q, i) => { let v = document.querySelector(`input[name=q${i}]:checked`); if (v) { answered++; if (+v.value === q[2]) score++ } }); $('quizResult').textContent = `Natija: ${score}/${quiz.length}. Javob berilgan: ${answered}/${quiz.length}. ${answered < quiz.length ? 'Barcha savollarga javob berib ko‘ring.' : score >= 8 ? 'Ajoyib! Mavzuni yaxshi tushungansiz.' : 'Qo‘llanmani qayta ko‘rib, yana urinib ko‘ring.'}` }; $('resetQuiz').onclick = () => { buildQuiz(); $('quizResult').textContent = '' };
+  </script>
+</body>
+
+</html>
